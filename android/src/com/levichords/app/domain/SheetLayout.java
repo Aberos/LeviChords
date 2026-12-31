@@ -61,7 +61,7 @@ public final class SheetLayout {
 
     public PlacedLine sameLineAs(PlacedLine other) {
         for (PlacedLine line : lines) {
-            if (other != null && line.line() == other.line()) {
+            if (other != null && line.line().comesFromSameLineAs(other.line())) {
                 return line;
             }
         }

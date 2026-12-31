@@ -13,13 +13,16 @@ public final class ReadingPreferences {
     private final boolean fitting;
     private final boolean paging;
     private final boolean hidingTabs;
+    private final boolean wrapping;
 
-    public ReadingPreferences(int fontSize, int columns, boolean fitting, boolean paging, boolean hidingTabs) {
+    public ReadingPreferences(int fontSize, int columns, boolean fitting, boolean paging, boolean hidingTabs,
+                              boolean wrapping) {
         this.fontSize = Math.max(MIN_FONT_SIZE, Math.min(MAX_FONT_SIZE, fontSize));
         this.columns = Math.max(1, Math.min(MAX_COLUMNS, columns));
         this.fitting = fitting;
         this.paging = paging;
         this.hidingTabs = hidingTabs;
+        this.wrapping = wrapping;
     }
 
     public int fontSize() {
@@ -42,35 +45,39 @@ public final class ReadingPreferences {
         return hidingTabs;
     }
 
+    public boolean isWrapping() {
+        return wrapping;
+    }
+
     public boolean isBook() {
         return paging && columns > 1;
     }
 
-    public ReadingPreferences withLargerFont(int shownSize) {
-        return withFont(shownSize + FONT_STEP);
+    public ReadingPreferences withLargerFont(int shownSize, int largestThatFits) {
+        return withFont(shownSize + FONT_STEP, largestThatFits);
     }
 
-    public ReadingPreferences withSmallerFont(int shownSize) {
-        return withFont(shownSize - FONT_STEP);
+    public ReadingPreferences withSmallerFont(int shownSize, int largestThatFits) {
+        return withFont(shownSize - FONT_STEP, largestThatFits);
     }
 
     public ReadingPreferences withNextColumns() {
-        return new ReadingPreferences(fontSize, columns % MAX_COLUMNS + 1, fitting, paging, hidingTabs);
+        return new ReadingPreferences(fontSize, columns % MAX_COLUMNS + 1, fitting, paging, hidingTabs, false);
     }
 
     public ReadingPreferences withFittingToggled() {
-        return new ReadingPreferences(fontSize, columns, !fitting, paging && fitting, hidingTabs);
+        return new ReadingPreferences(fontSize, columns, !fitting, paging && fitting, hidingTabs, wrapping);
     }
 
     public ReadingPreferences withPagingToggled() {
-        return new ReadingPreferences(fontSize, columns, fitting && paging, !paging, hidingTabs);
+        return new ReadingPreferences(fontSize, columns, fitting && paging, !paging, hidingTabs, wrapping);
     }
 
     public ReadingPreferences withTabsToggled() {
-        return new ReadingPreferences(fontSize, columns, fitting, paging, !hidingTabs);
+        return new ReadingPreferences(fontSize, columns, fitting, paging, !hidingTabs, wrapping);
     }
 
-    private ReadingPreferences withFont(int size) {
-        return new ReadingPreferences(size, columns, false, paging, hidingTabs);
+    private ReadingPreferences withFont(int size, int largestThatFits) {
+        return new ReadingPreferences(size, columns, false, paging, hidingTabs, size > largestThatFits);
     }
 }

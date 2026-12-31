@@ -12,6 +12,7 @@ public final class ReadingPreferencesRepository {
     private static final String KEY_FITTING = "fitting";
     private static final String KEY_PAGING = "paging";
     private static final String KEY_HIDING_TABS = "hiding_tabs";
+    private static final String KEY_WRAPPING = "wrapping";
     private static final String KEY_LIGHT_THEME = "light_theme";
 
     private final SharedPreferences preferences;
@@ -26,7 +27,8 @@ public final class ReadingPreferencesRepository {
                 preferences.getInt(KEY_COLUMNS, 1),
                 preferences.getBoolean(KEY_FITTING, false),
                 preferences.getBoolean(KEY_PAGING, false),
-                preferences.getBoolean(KEY_HIDING_TABS, false));
+                preferences.getBoolean(KEY_HIDING_TABS, false),
+                preferences.getBoolean(KEY_WRAPPING, false));
     }
 
     public void save(ReadingPreferences reading) {
@@ -36,6 +38,7 @@ public final class ReadingPreferencesRepository {
                 .putBoolean(KEY_FITTING, reading.isFitting())
                 .putBoolean(KEY_PAGING, reading.isPaging())
                 .putBoolean(KEY_HIDING_TABS, reading.isHidingTabs())
+                .putBoolean(KEY_WRAPPING, reading.isWrapping())
                 .apply();
     }
 

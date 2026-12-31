@@ -82,7 +82,7 @@ public final class SongFormActivity extends SessionActivity {
             errors.clear();
             Keyboard.hide(content);
             SheetView sheet = (SheetView) findViewById(R.id.song_preview);
-            sheet.setPreferences(new ReadingPreferences(PREVIEW_FONT_SIZE, 1, false, false, false));
+            sheet.setPreferences(new ReadingPreferences(PREVIEW_FONT_SIZE, 1, false, false, false, false));
             sheet.setBlocks(SheetParser.parseBlocks(content.getText().toString(), 0, key.text().trim()));
         }
         preview.setVisibility(shown ? View.VISIBLE : View.GONE);

@@ -29,7 +29,7 @@ public final class SheetView extends View {
     private final float characterWidth;
     private List<SheetBlock> blocks = Collections.emptyList();
     private ReadingPreferences preferences =
-            new ReadingPreferences(ReadingPreferences.DEFAULT_FONT_SIZE, 1, false, false, false);
+            new ReadingPreferences(ReadingPreferences.DEFAULT_FONT_SIZE, 1, false, false, false, false);
     private SheetLayout layout;
     private int viewportHeight;
     private int page;
@@ -77,6 +77,10 @@ public final class SheetView extends View {
 
     int shownFontSize() {
         return layout == null ? preferences.fontSize() : layout.fontSize();
+    }
+
+    int largestFontThatFits() {
+        return arranger(getWidth() / density).largestFontThatFits();
     }
 
     float shownLineHeight() {
@@ -147,13 +151,19 @@ public final class SheetView extends View {
     }
 
     private SheetLayout arrange(float width) {
-        SheetArranger arranger = new SheetArranger(blocks, preferences.isHidingTabs(), preferences.columns(), width,
-                characterWidth);
+        SheetArranger arranger = arranger(width);
+        if (preferences.isWrapping() && !preferences.isFitting()) {
+            arranger = arranger.wrappedFor(preferences.fontSize());
+        }
         float height = viewportHeight / density;
         if (preferences.isBook()) {
             return arranger.book(preferences.fontSize(), height);
         }
         return preferences.isFitting() ? arranger.fit(height) : arranger.flow(preferences.fontSize());
+    }
+
+    private SheetArranger arranger(float width) {
+        return new SheetArranger(blocks, preferences.isHidingTabs(), preferences.columns(), width, characterWidth);
     }
 
     private void rearrange() {

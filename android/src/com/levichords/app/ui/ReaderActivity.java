@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.view.View;
 
 import com.levichords.app.R;
@@ -39,7 +40,7 @@ public final class ReaderActivity extends SessionActivity
     private ReadingPreferences preferences;
     private SongReading reading;
     private int semitones;
-    private boolean fullscreen;
+    private FullscreenMode fullscreen;
 
     static Intent songIntent(Context context, long songId) {
         return new Intent(context, ReaderActivity.class).putExtra(EXTRA_SONG, songId);
@@ -64,6 +65,7 @@ public final class ReaderActivity extends SessionActivity
         scroll = (ReaderScrollView) findViewById(R.id.reader_scroll);
         header = new ReaderHeader(this, this);
         toolbar = new ReaderToolbar(this, this);
+        fullscreen = new FullscreenMode(this);
         pages = new PageTurner(scroll, sheet, preferences);
         autoScroll = new AutoScroll(scroll);
         bindActions();
@@ -113,7 +115,7 @@ public final class ReaderActivity extends SessionActivity
         if (sheet != null) {
             state.putInt(STATE_SEMITONES, semitones);
             state.putInt(STATE_PAGE, sheet.page());
-            state.putBoolean(STATE_FULLSCREEN, fullscreen);
+            state.putBoolean(STATE_FULLSCREEN, fullscreen.isActive());
         }
     }
 
@@ -145,8 +147,14 @@ public final class ReaderActivity extends SessionActivity
     }
 
     @Override
+    public boolean dispatchTouchEvent(MotionEvent event) {
+        boolean intercepted = fullscreen != null && fullscreen.interceptTouch(event);
+        return intercepted || super.dispatchTouchEvent(event);
+    }
+
+    @Override
     public void onBackPressed() {
-        if (fullscreen) {
+        if (fullscreen != null && fullscreen.isActive()) {
             setFullscreen(false);
         } else {
             super.onBackPressed();
@@ -161,7 +169,9 @@ public final class ReaderActivity extends SessionActivity
     @Override
     public void onFontChange(boolean larger) {
         int shown = sheet.shownFontSize();
-        onPreferencesChange(larger ? preferences.withLargerFont(shown) : preferences.withSmallerFont(shown));
+        int largest = sheet.largestFontThatFits();
+        onPreferencesChange(larger ? preferences.withLargerFont(shown, largest)
+                : preferences.withSmallerFont(shown, largest));
     }
 
     @Override
@@ -205,7 +215,10 @@ public final class ReaderActivity extends SessionActivity
 
     @Override
     public void onFullscreen() {
-        setFullscreen(true);
+        setFullscreen(!fullscreen.isActive());
+        if (fullscreen.isActive()) {
+            toast(R.string.fullscreen_hint);
+        }
     }
 
     @Override
@@ -306,10 +319,12 @@ public final class ReaderActivity extends SessionActivity
     }
 
     private void setFullscreen(boolean enabled) {
-        fullscreen = enabled;
-        findViewById(R.id.reader_header).setVisibility(enabled ? View.GONE : View.VISIBLE);
-        findViewById(R.id.reader_toolbar).setVisibility(enabled ? View.GONE : View.VISIBLE);
-        findViewById(R.id.reader_exit_fullscreen).setVisibility(enabled ? View.VISIBLE : View.GONE);
+        if (enabled) {
+            fullscreen.enter();
+        } else {
+            fullscreen.exit();
+        }
+        toolbar.showFullscreen(enabled);
     }
 
     private void bindActions() {

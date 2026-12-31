@@ -25,6 +25,16 @@ public final class SheetArranger {
         this.characterWidth = characterWidth;
     }
 
+    public SheetArranger wrappedFor(int size) {
+        int limit = (int) (columnWidth(size) / (characterWidth * size) + ROUNDING_TOLERANCE);
+        List<SheetBlock> wrapped = new LineWrapper(limit).wrap(blocks);
+        return new SheetArranger(wrapped, false, columns, width, characterWidth);
+    }
+
+    public int largestFontThatFits() {
+        return largestThatFitsWidth(ReadingPreferences.MAX_FONT_SIZE);
+    }
+
     public SheetLayout flow(int preferredSize) {
         return flowAt(largestThatFitsWidth(preferredSize));
     }

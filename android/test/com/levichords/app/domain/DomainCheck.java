@@ -31,6 +31,8 @@ public final class DomainCheck {
         check.searchIgnoresAccentsAndOrder();
         check.nextSetlistIsTheClosest();
         check.readingPointSurvivesRotation();
+        check.chosenFontIsKeptByWrapping();
+        check.wrappingKeepsChordsOverTheirWords();
         check.addressesAreSecure();
         System.out.println(check.checks + " verificações do domínio passaram");
     }
@@ -138,6 +140,40 @@ public final class DomainCheck {
         }
         equal(null, wide.firstLineFrom(wide.height()));
         equal(null, narrow.sameLineAs(null));
+    }
+
+    private void chosenFontIsKeptByWrapping() {
+        for (int columns = 1; columns <= 3; columns++) {
+            SheetArranger arranger = new SheetArranger(longSheet(6), false, columns, WIDTH, CHARACTER_WIDTH);
+            for (int size = ReadingPreferences.MIN_FONT_SIZE; size <= ReadingPreferences.MAX_FONT_SIZE; size++) {
+                SheetArranger wrapped = arranger.wrappedFor(size);
+                equal(size, wrapped.flow(size).fontSize());
+                equal(size, wrapped.book(size, HEIGHT).fontSize());
+                equal(1, wrapped.flow(size).pageCount());
+            }
+        }
+        ReadingPreferences chosen = new ReadingPreferences(22, 2, false, false, false, false);
+        equal(true, chosen.withLargerFont(18, 19).isWrapping());
+        equal(false, chosen.withLargerFont(16, 19).isWrapping());
+        equal(false, chosen.withLargerFont(18, 19).withSmallerFont(20, 19).isWrapping());
+        equal(false, chosen.withLargerFont(18, 19).withNextColumns().isWrapping());
+    }
+
+    private void wrappingKeepsChordsOverTheirWords() {
+        equal("G   D|Grande é|Em  C|Senhor meu", wrapped("G   D      Em  C\nGrande é   Senhor meu", 11));
+        equal("G|Um|  F#m7(b5)|dois tres", wrapped("G    F#m7(b5)\nUm dois tres", 10));
+        equal("abcde|fgh", wrapped("abcdefgh", 5));
+        equal("G D|Em C", wrapped("G D Em C", 4));
+    }
+
+    private static String wrapped(String text, int limit) {
+        StringBuilder shown = new StringBuilder();
+        for (SheetBlock block : new LineWrapper(limit).wrap(SheetParser.parseBlocks(text, 0, ""))) {
+            for (SheetLine line : block.lines()) {
+                shown.append(shown.length() == 0 ? "" : "|").append(line.text());
+            }
+        }
+        return shown.toString();
     }
 
     private void addressesAreSecure() throws InvalidAddressException {

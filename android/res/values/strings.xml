@@ -84,6 +84,8 @@
     <string name="tool_scroll_level">Rolar %1$d</string>
     <string name="tool_theme">Tema</string>
     <string name="tool_fullscreen">Tela cheia</string>
+    <string name="tool_exit_fullscreen">Sair</string>
+    <string name="fullscreen_hint">Puxe de baixo para cima para abrir o menu</string>
     <string name="page_hint">Toque à direita para avançar e à esquerda para voltar</string>
     <plurals name="columns">
         <item quantity="one">%1$d coluna</item>

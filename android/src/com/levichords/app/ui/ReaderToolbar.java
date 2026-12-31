@@ -56,6 +56,10 @@ final class ReaderToolbar implements View.OnClickListener {
         }
     }
 
+    void showFullscreen(boolean fullscreen) {
+        button(R.id.tool_fullscreen).setText(fullscreen ? R.string.tool_exit_fullscreen : R.string.tool_fullscreen);
+    }
+
     void showScrollLevel(int level) {
         button(R.id.tool_scroll).setSelected(level > 0);
         button(R.id.tool_scroll).setText(level > 0 ? activity.getString(R.string.tool_scroll_level, level)

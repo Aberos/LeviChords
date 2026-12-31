@@ -197,6 +197,11 @@ docker build -t levichords .
 
 O diretório `android/` tem o aplicativo nativo para tablets antigos, a partir do Android 4.4, em Java puro, sem Gradle e sem bibliotecas externas. Ele oferece os mesmos recursos do site: leitura, músicas, repertórios, usuários e minha conta. A tela gira conforme a posição do tablet, mesmo com a rotação automática do sistema desligada, e a leitura continua no mesmo ponto.
 
+Na leitura, duas diferenças em relação ao site:
+
+- **A+** sempre aumenta a letra, mesmo com colunas. Quando a linha não cabe, ela quebra entre palavras e leva os acordes junto.
+- Em tela cheia, puxar de baixo para cima abre o menu. Ele fecha ao tocar na cifra ou depois de 8 segundos.
+
 ### Leitura sem internet
 
 - O aplicativo guarda no tablet uma cópia de todas as músicas e repertórios. A versão do site sempre prevalece.

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <TextView
+        android:id="@+id/field_label"
+        style="@style/Detail"
+        android:layout_marginBottom="4dp"
+        android:layout_marginTop="12dp"
+        android:ellipsize="end"
+        android:singleLine="true" />
+
+    <EditText
+        android:id="@+id/field_input"
+        style="@style/Input"
+        android:singleLine="true" />
+
+    <TextView
+        android:id="@+id/field_error"
+        style="@style/Detail"
+        android:layout_marginTop="4dp"
+        android:textColor="@color/danger"
+        android:visibility="gone" />
+</merge>

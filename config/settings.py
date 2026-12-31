@@ -69,6 +69,7 @@ INSTALLED_APPS = [
     "apps.songs",
     "apps.setlists",
     "apps.users",
+    "apps.api",
 ]
 
 MIDDLEWARE = [

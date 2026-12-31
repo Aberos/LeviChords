@@ -65,3 +65,17 @@ class SetlistService:
         formset.instance = setlist
         formset.save_in_order()
         return setlist
+
+    @staticmethod
+    @transaction.atomic
+    def save_with_items(
+        form: SetlistForm, items: list[SetlistItem]
+    ) -> Setlist:
+        """Save the setlist, replacing its songs by the given ones."""
+        setlist = form.save()
+        setlist.items.all().delete()
+        for position, item in enumerate(items, start=1):
+            item.setlist = setlist
+            item.position = position
+            item.save()
+        return setlist

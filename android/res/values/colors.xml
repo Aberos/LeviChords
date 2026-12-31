@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#0e1013</color>
+    <color name="bar">#14171c</color>
+    <color name="panel">#171a20</color>
+    <color name="panel_strong">#1f232b</color>
+    <color name="border">#23272f</color>
+    <color name="text">#eceef2</color>
+    <color name="muted">#8d95a3</color>
+    <color name="disabled">#3d434d</color>
+    <color name="accent">#ffc83d</color>
+    <color name="accent_text">#ffc83d</color>
+    <color name="accent_pressed">#e0ab1f</color>
+    <color name="on_accent">#1a1400</color>
+    <color name="badge">#2a2410</color>
+    <color name="danger">#ff8a80</color>
+    <color name="chords">#ff8c3a</color>
+    <color name="section">#6cb6ff</color>
+    <color name="tablature">#8d95a3</color>
+</resources>

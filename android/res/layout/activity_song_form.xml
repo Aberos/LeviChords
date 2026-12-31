@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:orientation="vertical">
+
+    <include layout="@layout/title_bar" />
+
+    <LinearLayout
+        android:id="@+id/song_editor"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingBottom="16dp"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.levichords.app.ui.FormField
+                android:id="@+id/song_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:inputType="textCapSentences"
+                android:label="@string/field_title"
+                android:layout_marginRight="16dp"
+                android:layout_weight="3" />
+
+            <com.levichords.app.ui.FormField
+                android:id="@+id/song_artist"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:inputType="textCapWords"
+                android:label="@string/field_artist"
+                android:layout_marginRight="16dp"
+                android:layout_weight="2" />
+
+            <com.levichords.app.ui.FormField
+                android:id="@+id/song_key"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:inputType="textVisiblePassword"
+                android:label="@string/field_key"
+                android:layout_weight="1.8" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/song_content_error"
+            style="@style/Detail"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/danger"
+            android:visibility="gone" />
+
+        <EditText
+            android:id="@+id/song_content"
+            style="@style/Input"
+            android:layout_height="match_parent"
+            android:layout_marginTop="12dp"
+            android:gravity="top|left"
+            android:hint="@string/content_hint"
+            android:inputType="textMultiLine|textNoSuggestions|textVisiblePassword"
+            android:paddingBottom="12dp"
+            android:paddingTop="12dp"
+            android:scrollbars="vertical"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <com.levichords.app.ui.ReaderScrollView
+        android:id="@+id/song_preview_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <com.levichords.app.ui.SheetView
+                android:id="@+id/song_preview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+    </com.levichords.app.ui.ReaderScrollView>
+</LinearLayout>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:layout_width="104dp"
+        android:layout_height="match_parent"
+        android:background="@color/bar"
+        android:orientation="vertical"
+        android:paddingBottom="8dp"
+        android:paddingTop="8dp">
+
+        <LinearLayout
+            android:id="@+id/nav_setlists"
+            style="@style/NavigationItem">
+
+            <com.levichords.app.ui.IconView style="@style/NavigationIcon" />
+
+            <TextView
+                style="@style/NavigationLabel"
+                android:text="@string/nav_setlists" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_songs"
+            style="@style/NavigationItem">
+
+            <com.levichords.app.ui.IconView style="@style/NavigationIcon" />
+
+            <TextView
+                style="@style/NavigationLabel"
+                android:text="@string/nav_songs" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_users"
+            style="@style/NavigationItem">
+
+            <com.levichords.app.ui.IconView style="@style/NavigationIcon" />
+
+            <TextView
+                style="@style/NavigationLabel"
+                android:text="@string/nav_users" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:id="@+id/nav_account"
+            style="@style/NavigationItem">
+
+            <com.levichords.app.ui.IconView style="@style/NavigationIcon" />
+
+            <TextView
+                style="@style/NavigationLabel"
+                android:text="@string/nav_account" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <include
+                android:id="@+id/screen_setlists"
+                layout="@layout/screen_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
+
+            <include
+                android:id="@+id/screen_songs"
+                layout="@layout/screen_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
+
+            <include
+                android:id="@+id/screen_users"
+                layout="@layout/screen_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
+
+            <include
+                android:id="@+id/screen_account"
+                layout="@layout/screen_account"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@color/bar"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="24dp">
+
+            <TextView
+                android:id="@+id/sync_status"
+                style="@style/Detail"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:singleLine="true" />
+
+            <TextView
+                android:id="@+id/sync_button"
+                style="@style/Button"
+                android:background="@drawable/pressable"
+                android:text="@string/sync_now"
+                android:textColor="@color/accent_text" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
